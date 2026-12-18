@@ -84,7 +84,8 @@ module "judicial-booking-database-v15" {
   component            = var.component
   common_tags          = var.common_tags
   pgsql_version        = "15"
-  pgsql_sku            = var.pgsql_sku
+  # SKU is passed to the module here
+  pgsql_sku            = var.pgsql_sku 
 
   # Setup Access Reader db user
   force_user_permissions_trigger = "7"
