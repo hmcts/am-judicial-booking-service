@@ -71,11 +71,14 @@ resource "azurerm_key_vault_secret" "POSTGRES_DATABASE" {
 
 module "judicial-booking-database-v15" {
   source = "git@github.com:hmcts/terraform-module-postgresql-flexible?ref=master"
-
+  # This is the resource which consumes the source module 'hmcts/terraform-module-postgresql-flexible'
+  # and builds databases per environment.tfvars.
+  # N.B. name  "judicial-booking-database-v15" is only utilised within terraform, actual resource name is 
+  # below as 'local.dbName'
+  #  
   providers = {
     azurerm.postgres_network = azurerm.postgres_network
   }
-
   admin_user_object_id = var.jenkins_AAD_objectId
   business_area        = "cft"
   name                 = local.dbName
@@ -83,8 +86,12 @@ module "judicial-booking-database-v15" {
   env                  = var.env
   component            = var.component
   common_tags          = var.common_tags
-  pgsql_version        = "15"
-  pgsql_sku            = var.pgsql_sku
+  # 'pgsql_version' controls PostgreSQL Major version, changes to this will cause an attempt at a Version 
+  # update on next terraform run.
+  # 'pgsql_sku' controls server SKU ( the hardware and server size the database runs on)
+  # We will parameterise both and have it set per environment.
+  pgsql_version        = var.pgsql_version  #
+  pgsql_sku            = var.pgsql_sku      #
 
   # Setup Access Reader db user
   force_user_permissions_trigger = "7"
