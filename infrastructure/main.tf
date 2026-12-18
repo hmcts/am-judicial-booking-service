@@ -85,7 +85,6 @@ module "judicial-booking-database-v15" {
   common_tags          = var.common_tags
   # PostgreSQL major version, set per environment in <env>.tfvars. Raising it performs an in-place
   # major version upgrade (MVU) on the next apply. Lowering it would destroy and recreate the server.
-  # The module/server names keep the "v15" suffix after an upgrade. See PSQL-MVU.md.
   pgsql_version = var.pgsql_version
   pgsql_sku     = var.pgsql_sku
 

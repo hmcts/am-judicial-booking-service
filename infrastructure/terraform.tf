@@ -19,8 +19,8 @@ terraform {
   required_providers {
     azurerm = {
       source = "hashicorp/azurerm"
-      # >= 4.46 is required for PostgreSQL 17 and upgrades pgsql_version in place (see PSQL-MVU.md)
-      version = "~> 4.46"
+      # >= 4.55 is our recommended minimum
+      version = "~> 4.55"
     }
 
     azuread = {
