@@ -2,7 +2,7 @@ enable_schema_ownership = true
 kv_subscription         = "DCD-CNP-DEV"
 
 # this would request an upgrade to psql v17 on next terraform run
-pgsql_version           = 17 
+pgsql_version           = "17" 
 # this would cause terraform to reallocate the server onto new hardware
 pgsql_sku               = "GP_Standard_D2ds_v5"
 # hardware info
