@@ -48,7 +48,7 @@ variable "database_name" {
 }
 
 variable "database_sku_name" {
-  # this var seems to be unused
+  # this var seems to be unused, please ignore
   type    = string
   default = "GP_Gen5_2"
 }
@@ -89,7 +89,7 @@ variable "kv_subscription" {
   description = "Update this with the name of the subscription where the single server key vault is. Defaults to DCD-CNP-DEV."
 }
 
-# If this var isn't explicit in your repo, your team would be inheriting this value from the shared module
+# If this var isn't explicit in your repo, your team would be inheriting this value from the shared module (link below)
 # https://github.com/hmcts/terraform-module-postgresql-flexible/blob/d8285a4b9165041300adbe12aa23bb0bd74eca7e/inputs-optional.tf#L22
 variable "pgsql_sku" {
   description = "The PGSql flexible server instance sku"
@@ -102,6 +102,8 @@ variable "pgsql_version" {
   # this is set to match your current server's oldest version as a 'baseline'
   # per environment defaults are configured in the .tfvars files
   default     = "15"
+  # It is not possible to roll back after a major version change
+  # please check documentation for further info
 }
 
 variable "action_group_name" {
