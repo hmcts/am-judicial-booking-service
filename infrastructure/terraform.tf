@@ -18,8 +18,9 @@ terraform {
 
   required_providers {
     azurerm = {
-      source  = "hashicorp/azurerm"
-      version = "~> 4.0"
+      source = "hashicorp/azurerm"
+      # >= 4.55 is our recommended minimum
+      version = "~> 4.55"
     }
 
     azuread = {

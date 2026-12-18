@@ -83,8 +83,10 @@ module "judicial-booking-database-v15" {
   env                  = var.env
   component            = var.component
   common_tags          = var.common_tags
-  pgsql_version        = "15"
-  pgsql_sku            = var.pgsql_sku
+  # PostgreSQL major version, set per environment in <env>.tfvars. Raising it performs an in-place
+  # major version upgrade (MVU) on the next apply. Lowering it would destroy and recreate the server.
+  pgsql_version = var.pgsql_version
+  pgsql_sku     = var.pgsql_sku
 
   # Setup Access Reader db user
   force_user_permissions_trigger = "7"
