@@ -110,3 +110,9 @@ variable "email_address_key_vault_id" {
   type        = string
   default     = ""
 }
+
+variable "pgsql_version" {
+  description = "The PostgreSQL major version of the flexible server. Upgrades are in place and cannot be rolled back; never lower it (see PSQL-MVU.md)."
+  type        = string
+  default     = "15"
+}
