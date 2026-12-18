@@ -48,6 +48,7 @@ variable "database_name" {
 }
 
 variable "database_sku_name" {
+  # Unused - legacy single server setting. The flexible server SKU is set by 'pgsql_sku' below.
   type    = string
   default = "GP_Gen5_2"
 }
@@ -88,8 +89,13 @@ variable "kv_subscription" {
   description = "Update this with the name of the subscription where the single server key vault is. Defaults to DCD-CNP-DEV."
 }
 
+# Server SKU (compute hardware/size) for the PostgreSQL flexible server, overridable per environment in <env>.tfvars.
+# If not set here, the shared module default would be inherited:
+# https://github.com/hmcts/terraform-module-postgresql-flexible/blob/d8285a4b9165041300adbe12aa23bb0bd74eca7e/inputs-optional.tf#L19
+# Changing this resizes the existing server in place (server restart, no data loss). See PSQL-SKU-CHANGE.md.
 variable "pgsql_sku" {
   description = "The PGSql flexible server instance sku"
+  type        = string
   default     = "GP_Standard_D2s_v3"
 }
 
