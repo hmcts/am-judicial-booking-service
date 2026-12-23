@@ -1,0 +1,6 @@
+{
+  "errorCode": 400,
+  "errorMessage": "Bad Request",
+  "errorDescription": "RegionId cannot be Null or Empty, if LocationId is available",
+  "timeStamp": "23-12-2026 10:15:30.123"
+}

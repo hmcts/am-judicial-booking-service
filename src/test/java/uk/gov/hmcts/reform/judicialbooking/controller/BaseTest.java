@@ -1,6 +1,5 @@
 package uk.gov.hmcts.reform.judicialbooking.controller;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.github.tomakehurst.wiremock.WireMockServer;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
@@ -17,6 +16,7 @@ import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.context.support.TestPropertySourceUtils;
+import tools.jackson.core.JacksonException;
 import uk.gov.hmcts.reform.judicialbooking.controller.utils.WireMockStubs;
 
 import java.nio.charset.StandardCharsets;
@@ -65,7 +65,7 @@ public abstract class BaseTest {
 
             try {
                 wireMockStubs.stubIdamConfig();
-            } catch (JsonProcessingException e) {
+            } catch (JacksonException e) {
                 throw new RuntimeException(e);
             }
 

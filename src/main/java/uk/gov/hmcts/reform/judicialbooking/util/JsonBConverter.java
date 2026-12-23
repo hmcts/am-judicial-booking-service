@@ -1,22 +1,18 @@
-
 package uk.gov.hmcts.reform.judicialbooking.util;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import uk.gov.hmcts.reform.judicialbooking.controller.advice.exception.UnprocessableEntityException;
-
 import jakarta.persistence.AttributeConverter;
 import jakarta.persistence.Converter;
-import java.io.IOException;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
+import uk.gov.hmcts.reform.judicialbooking.controller.advice.exception.UnprocessableEntityException;
 
 @Converter(autoApply = true)
 public class JsonBConverter implements AttributeConverter<JsonNode, String> {
-    private static ObjectMapper mapper = new ObjectMapper();
-
-    static {
-        mapper.setSerializationInclusion(JsonInclude.Include.NON_NULL);
-    }
+    private static final JsonMapper mapper = JsonMapper.builder()
+        .changeDefaultPropertyInclusion(incl -> incl.withValueInclusion(JsonInclude.Include.NON_NULL))
+        .build();
 
     @Override
     public String convertToDatabaseColumn(final JsonNode objectValue) {
@@ -33,9 +29,8 @@ public class JsonBConverter implements AttributeConverter<JsonNode, String> {
                 return null;
             }
             return mapper.readTree(dataValue);
-        } catch (IOException e) {
+        } catch (JacksonException e) {
             throw new UnprocessableEntityException("Unable to deserialize to json field");
         }
     }
 }
-

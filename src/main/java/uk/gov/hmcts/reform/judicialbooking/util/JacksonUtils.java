@@ -1,14 +1,14 @@
 package uk.gov.hmcts.reform.judicialbooking.util;
 
-import com.fasterxml.jackson.core.JsonFactory;
-import com.fasterxml.jackson.core.JsonParser;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.MapperFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.json.JsonMapper;
 import jakarta.inject.Named;
 import jakarta.inject.Singleton;
+import tools.jackson.core.TokenStreamFactory;
+import tools.jackson.core.json.JsonFactory;
+import tools.jackson.core.json.JsonReadFeature;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.MapperFeature;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -22,13 +22,13 @@ public class JacksonUtils {
 
     public static final JsonFactory jsonFactory = JsonFactory.builder()
         // Change per-factory setting to prevent use of `String.intern()` on symbols
-        .disable(JsonFactory.Feature.INTERN_FIELD_NAMES)
+        .disable(TokenStreamFactory.Feature.INTERN_PROPERTY_NAMES)
         .build();
 
-    public static final ObjectMapper MAPPER = JsonMapper.builder(jsonFactory)
+    public static final JsonMapper MAPPER = JsonMapper.builder(jsonFactory)
         .configure(MapperFeature.DEFAULT_VIEW_INCLUSION, true)
-        .configure(JsonParser.Feature.ALLOW_UNQUOTED_FIELD_NAMES, true)
-        .configure(JsonParser.Feature.ALLOW_SINGLE_QUOTES, true)
+        .configure(JsonReadFeature.ALLOW_UNQUOTED_PROPERTY_NAMES, true)
+        .configure(JsonReadFeature.ALLOW_SINGLE_QUOTES, true)
         .build();
 
 
