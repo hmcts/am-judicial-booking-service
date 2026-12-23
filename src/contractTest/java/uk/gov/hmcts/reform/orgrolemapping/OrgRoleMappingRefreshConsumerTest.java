@@ -9,9 +9,7 @@ import au.com.dius.pact.consumer.junit5.PactTestFor;
 import au.com.dius.pact.core.model.PactSpecVersion;
 import au.com.dius.pact.core.model.RequestResponsePact;
 import au.com.dius.pact.core.model.annotations.Pact;
-import au.com.dius.pact.core.model.annotations.PactFolder;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import au.com.dius.pact.core.model.annotations.PactDirectory;
 import com.google.common.collect.Maps;
 import io.restassured.http.ContentType;
 import jakarta.validation.constraints.NotNull;
@@ -24,13 +22,15 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
-import org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration;
+import org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.json.JsonMapper;
 import uk.gov.hmcts.reform.idam.client.IdamApi;
 import uk.gov.hmcts.reform.judicialbooking.domain.model.JudicialRefreshRequest;
 import uk.gov.hmcts.reform.judicialbooking.domain.model.UserRequest;
@@ -41,7 +41,7 @@ import java.util.Map;
 @ExtendWith(PactConsumerTestExt.class)
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 @PactTestFor(providerName = "am_orgRoleMapping_refresh", pactVersion = PactSpecVersion.V3)
-@PactFolder("pacts")
+@PactDirectory("pacts")
 @ContextConfiguration(classes = {OrgRoleMappingApplication.class})
 @TestPropertySource(properties = {"feign.client.config.jbsClient.url=http://localhost:4097"})
 @EnableAutoConfiguration(exclude = {DataSourceAutoConfiguration.class})
@@ -87,13 +87,13 @@ public class OrgRoleMappingRefreshConsumerTest extends BaseTestContract {
     }
 
     @Pact(provider = "am_orgRoleMapping_refresh", consumer = "accessMgmt_judicialBooking")
-    public RequestResponsePact executeRefreshJudicial(PactDslWithProvider builder) throws JsonProcessingException {
+    public RequestResponsePact executeRefreshJudicial(PactDslWithProvider builder) throws JacksonException {
 
         return builder
                 .given("A refresh request is received with a valid userId passed")
                 .uponReceiving("A refresh request is received with a valid userId passed")
                 .path(ORM_REFRESH_URL)
-                .body(new ObjectMapper().writeValueAsString(createJudicialRefreshRequest()))
+                .body(JsonMapper.builder().build().writeValueAsString(createJudicialRefreshRequest()))
                 .method(HttpMethod.POST.toString())
                 .willRespondWith()
                 .status(HttpStatus.OK.value())
@@ -109,7 +109,7 @@ public class OrgRoleMappingRefreshConsumerTest extends BaseTestContract {
         var actualResponseBody =
                 SerenityRest
                         .given()
-                        .headers(getHttpHeaders())
+                        .headers(getHttpHeaders().toSingleValueMap())
                         .body(createJudicialRefreshRequest())
                         .contentType(ContentType.JSON)
                         .post(mockServer.getUrl() + ORM_REFRESH_URL)

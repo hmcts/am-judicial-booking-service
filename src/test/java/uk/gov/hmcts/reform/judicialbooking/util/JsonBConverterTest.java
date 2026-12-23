@@ -1,12 +1,12 @@
 package uk.gov.hmcts.reform.judicialbooking.util;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.junit.jupiter.MockitoExtension;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.io.IOException;
 
@@ -23,7 +23,7 @@ class JsonBConverterTest {
 
     @Test
     void convertToDatabaseColumn() throws IOException {
-        ObjectMapper mapper = new ObjectMapper();
+        JsonMapper mapper = JsonMapper.builder().build();
         JsonNode node = mapper.readTree(json);
         String result = sut.convertToDatabaseColumn(node);
         assertEquals(json, result);
@@ -37,7 +37,7 @@ class JsonBConverterTest {
 
     @Test
     void convertToEntityAttribute() throws IOException {
-        ObjectMapper mapper = new ObjectMapper();
+        JsonMapper mapper = JsonMapper.builder().build();
         JsonNode node = mapper.readTree(json);
         JsonNode result = sut.convertToEntityAttribute(json);
         assertEquals(node, result);

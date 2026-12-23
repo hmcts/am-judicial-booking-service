@@ -1,7 +1,7 @@
 package uk.gov.hmcts.reform.judicialbooking;
 
 import feign.Feign;
-import feign.jackson.JacksonEncoder;
+import feign.jackson3.Jackson3Encoder;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -30,7 +30,7 @@ public class JudicialBookingApplication {
     @Bean
     public ServiceAuthorisationApi generateServiceAuthorisationApi(@Value("${idam.s2s-auth.url}") final String s2sUrl) {
         return Feign.builder()
-                .encoder(new JacksonEncoder())
+                .encoder(new Jackson3Encoder())
                 .contract(new SpringMvcContract())
                 .target(ServiceAuthorisationApi.class, s2sUrl);
     }

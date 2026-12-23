@@ -1,0 +1,10 @@
+{
+  "bookingResponse": {
+    "id": "efae8b33-97eb-4469-8715-516114517193",
+    "userId": "631d322c-eea7-4d53-bd92-e6ec51bcb390",
+    "beginTime": "2026-12-23T00:00:00Z",
+    "endTime": "2026-12-24T00:00:00Z",
+    "created": "2026-12-23T10:15:30Z",
+    "log": "Booking record is successfully created"
+  }
+}

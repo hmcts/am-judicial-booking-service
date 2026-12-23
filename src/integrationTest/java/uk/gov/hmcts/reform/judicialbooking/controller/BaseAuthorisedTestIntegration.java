@@ -1,6 +1,5 @@
 package uk.gov.hmcts.reform.judicialbooking.controller;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.nimbusds.jose.JOSEException;
 import io.restassured.specification.RequestSpecification;
 import net.serenitybdd.rest.SerenityRest;
@@ -8,6 +7,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.http.HttpHeaders;
 import org.springframework.test.context.TestPropertySource;
+import tools.jackson.core.JacksonException;
 import uk.gov.hmcts.reform.judicialbooking.controller.utils.WireMockStubs;
 
 import static uk.gov.hmcts.reform.judicialbooking.controller.utils.TestAuthenticationUtils.getHttpHeaders;
@@ -31,34 +31,34 @@ public abstract class BaseAuthorisedTestIntegration extends BaseTestIntegration 
     private int serverPort;
 
     protected RequestSpecification getRequestSpecification()
-            throws JOSEException, JsonProcessingException, InterruptedException {
+            throws JOSEException, JacksonException, InterruptedException {
         return getRequestSpecification(SERVICE_NAME_EXUI, ACTOR_ID1, getHttpHeaders(SERVICE_NAME_EXUI));
     }
 
     protected RequestSpecification getRequestSpecification(String serviceName,
                                                            String actorId,
                                                            HttpHeaders httpHeaders)
-            throws JsonProcessingException, InterruptedException {
+            throws JacksonException, InterruptedException {
         resetWiremockServer(serviceName, actorId);
         return SerenityRest.given()
                 .baseUri(BASEURL)
                 .port(serverPort)
-                .headers(httpHeaders);
+                .headers(httpHeaders.toSingleValueMap());
     }
 
     protected RequestSpecification getRequestSpecification(String serviceName,
                                                            String actorId)
-            throws JOSEException, JsonProcessingException, InterruptedException {
+            throws JOSEException, JacksonException, InterruptedException {
         return getRequestSpecification(serviceName, actorId, getHttpHeaders(serviceName));
     }
 
     protected RequestSpecification getRequestSpecification(String serviceName)
-        throws JOSEException, JsonProcessingException, InterruptedException {
+        throws JOSEException, JacksonException, InterruptedException {
         return getRequestSpecification(serviceName, ACTOR_ID1);
     }
 
     public static void resetWiremockServer(String serviceName, String actorId)
-            throws JsonProcessingException, InterruptedException {
+            throws JacksonException, InterruptedException {
 
         // Clear the stubs and requests
         WIRE_MOCK_SERVER.resetAll();

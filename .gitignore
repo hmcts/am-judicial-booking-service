@@ -27,3 +27,4 @@ lib/applicationinsights.log
 
 integrationTest
 /pacts/
+/bin/
